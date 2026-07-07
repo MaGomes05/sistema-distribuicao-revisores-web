@@ -1,0 +1,22 @@
+# Python
+__pycache__/
+*.pyc
+
+# Banco local
+*.db
+
+# Build
+build/
+dist/
+*.spec
+
+# Ambiente virtual
+venv/
+.venv/
+
+# VSCode
+.vscode/
+
+# Windows
+Thumbs.db
+Desktop.ini
