@@ -89,3 +89,19 @@ def excluir_posse(gabinete):
 
     conn.commit()
     conn.close()
+
+def buscar_por_gabinete(gabinete):
+    conn = conectar()
+    cursor = conn.cursor()
+
+    cursor.execute("""
+        SELECT gabinete, juiz, data_posse
+        FROM posses
+        WHERE gabinete = ?
+    """, (gabinete,))
+
+    dado = cursor.fetchone()
+
+    conn.close()
+    return dado
+

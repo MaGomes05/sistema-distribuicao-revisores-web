@@ -1,0 +1,247 @@
+{% extends "base.html" %} {% block titulo %} Sistema de Distribuição de
+Revisores {% endblock %} {% block conteudo %}
+
+<div class="row">
+  <!-- ===================================================== -->
+  <!-- SIDEBAR -->
+  <!-- ===================================================== -->
+
+  <div class="col-lg-3 mb-4">
+    <!-- Cabeçalho -->
+    <div class="card shadow-sm mb-3">
+      <div class="card-body text-center">
+        <i class="bi bi-bank2 display-3 text-primary"></i>
+
+        <h4 class="mt-3">Sistema de Distribuição de Revisores</h4>
+
+        <p class="text-muted">Tribunal Regional Eleitoral da Paraíba</p>
+      </div>
+    </div>
+
+    <!-- Regras -->
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header">
+        <i class="bi bi-journal-text"></i>
+
+        Regras da Distribuição
+      </div>
+
+      <div class="card-body">
+        <h6>Critérios</h6>
+
+        <ul class="small">
+          <li>✅ Ações Penais Originárias</li>
+
+          <li>✅ Revisão Criminal</li>
+
+          <li>❌ Embargos de Declaração</li>
+        </ul>
+
+        <hr />
+
+        <h6>Como funciona</h6>
+
+        <ul class="small">
+          <li>A ordem é definida pela data de posse.</li>
+
+          <li>O gabinete seguinte torna-se o revisor.</li>
+
+          <li>O último gabinete revisa o primeiro.</li>
+        </ul>
+      </div>
+    </div>
+
+    <!-- Situação -->
+
+    <div class="card shadow-sm mb-3">
+      <div class="card-header">
+        <i class="bi bi-bar-chart-fill"></i>
+
+        Situação Atual
+      </div>
+
+      <div class="card-body text-center">
+        <h1 class="text-primary">{{ total_gabinetes }}</h1>
+
+        <p>Gabinetes cadastrados</p>
+      </div>
+    </div>
+
+    <!-- Dica -->
+
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <i class="bi bi-lightbulb-fill"></i>
+
+        Dica
+      </div>
+
+      <div class="card-body">
+        Utilize os botões da tabela para editar ou excluir um gabinete.
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================== -->
+  <!-- CONTEÚDO -->
+  <!-- ===================================================== -->
+
+  <div class="col-lg-9">
+    <!-- Cadastro -->
+
+    <div class="card shadow-sm mb-4">
+      <div class="card-header">
+        <i class="bi bi-person-plus-fill"></i>
+
+        Registrar Nova Posse
+      </div>
+
+      <div class="card-body">
+        <form action="/cadastrar" method="POST">
+          <div class="row">
+            <div class="col-md-2">
+              <label class="form-label"> Gabinete </label>
+
+              <select class="form-select" name="gabinete" required>
+                <option value="" selected disabled>Selecione...</option>
+
+                {% for i in range(1,7) %}
+
+                <option value="{{ i }}">Gabinete {{ i }}</option>
+
+                {% endfor %}
+              </select>
+            </div>
+
+            <div class="col-md-6">
+              <label class="form-label"> Juiz </label>
+
+              <input type="text" class="form-control" name="juiz" required />
+            </div>
+
+            <div class="col-md-4">
+              <label class="form-label"> Data da Posse </label>
+
+              <input
+                type="text"
+                id="data"
+                class="form-control"
+                name="data"
+                autocomplete="off"
+                required
+              />
+            </div>
+          </div>
+
+          <button type="submit" class="btn btn-primary mt-3">
+            <i class="bi bi-check-circle"></i>
+
+            Registrar Posse
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Tabela -->
+
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <i class="bi bi-table"></i>
+
+        Distribuição Atual
+      </div>
+
+      <div class="card-body">
+        <div class="table-responsive">
+          <table class="table table-hover align-middle">
+            <thead class="table-primary">
+              <tr>
+                <th>Gab.</th>
+
+                <th>Relator</th>
+
+                <th>Posse</th>
+
+                <th>Gab. Revisor</th>
+
+                <th>Revisor</th>
+
+                <th width="140">Ações</th>
+              </tr>
+            </thead>
+
+            <tbody>
+              {% for linha in tabela %}
+
+              <tr>
+                <td>
+                  <span class="badge bg-primary"> {{ linha.gabinete }} </span>
+                </td>
+
+                <td>{{ linha.juiz }}</td>
+
+                <td>{{ linha.data }}</td>
+
+                <td>
+                  <span class="badge bg-secondary">
+                    {{ linha.gabinete_revisor }}
+                  </span>
+                </td>
+
+                <td>{{ linha.juiz_revisor }}</td>
+
+                <td>
+                  <a
+                    href="/editar/{{ linha.gabinete }}"
+                    class="btn btn-warning btn-sm"
+                  >
+                    <i class="bi bi-pencil-square"></i>
+                  </a>
+
+                  <form
+                    action="/excluir/{{ linha.gabinete }}"
+                    method="POST"
+                    class="d-inline"
+                  >
+                    <button
+                      type="submit"
+                      class="btn btn-danger btn-sm"
+                      onclick="
+                        return confirm(
+                          'Deseja realmente excluir este gabinete?',
+                        );
+                      "
+                    >
+                      <i class="bi bi-trash"></i>
+                    </button>
+                  </form>
+                </td>
+              </tr>
+
+              {% endfor %}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+
+<script>
+  flatpickr("#data", {
+    locale: "pt",
+
+    dateFormat: "Y-m-d",
+
+    altInput: true,
+
+    altFormat: "d/m/Y",
+
+    allowInput: true,
+  });
+</script>
+
+{% endblock %}

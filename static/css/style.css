@@ -1,0 +1,60 @@
+body {
+  background: #eef2f7;
+
+  font-family:
+    Segoe UI,
+    sans-serif;
+}
+
+.navbar {
+  background: #0d3b66 !important;
+}
+
+.navbar-brand {
+  font-size: 1.35rem;
+
+  font-weight: 600;
+}
+
+.card {
+  border: none;
+
+  border-radius: 15px;
+
+  overflow: hidden;
+}
+
+.card-header {
+  background: #0d3b66;
+
+  color: white;
+
+  font-weight: 600;
+}
+
+.table {
+  margin-bottom: 0;
+}
+
+.table thead {
+  background: #0d6efd;
+}
+
+.footer {
+  color: #777;
+}
+
+.display-3 {
+  font-size: 4rem;
+}
+
+.form-select,
+.form-control {
+  height: 48px;
+
+  border-radius: 10px;
+}
+
+.btn {
+  border-radius: 10px;
+}

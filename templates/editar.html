@@ -1,0 +1,93 @@
+{% extends "base.html" %} {% block titulo %} Editar Posse {% endblock %} {%
+block conteudo %}
+
+<div class="row justify-content-center">
+  <div class="col-lg-7">
+    <div class="card shadow-sm">
+      <div class="card-header">
+        <i class="bi bi-pencil-square"></i>
+
+        Editar Posse
+      </div>
+
+      <div class="card-body">
+        <form action="/atualizar/{{ dado[0] }}" method="POST">
+          <div class="mb-3">
+            <label class="form-label">Gabinete</label>
+
+            <select class="form-select" name="gabinete" required>
+              {% for i in range(1,7) %}
+
+              <option
+                value="{{ i }}"
+                {%
+                if
+                dado[0]=""
+                ="i"
+                %}selected{%
+                endif
+                %}
+              >
+                Gabinete {{ i }}
+              </option>
+
+              {% endfor %}
+            </select>
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Juiz</label>
+
+            <input
+              type="text"
+              class="form-control"
+              name="juiz"
+              value="{{ dado[1] }}"
+              required
+            />
+          </div>
+
+          <div class="mb-3">
+            <label class="form-label">Data da Posse</label>
+
+            <input
+              type="text"
+              id="data"
+              class="form-control"
+              name="data"
+              value="{{ dado[2] }}"
+              autocomplete="off"
+              required
+            />
+          </div>
+
+          <button type="submit" class="btn btn-primary">
+            <i class="bi bi-check-circle"></i>
+
+            Salvar Alterações
+          </button>
+
+          <a href="/" class="btn btn-secondary"> Cancelar </a>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+{% endblock %} {% block scripts %}
+
+<script>
+  flatpickr("#data", {
+    locale: "pt",
+
+    dateFormat: "Y-m-d",
+
+    altInput: true,
+
+    altFormat: "d/m/Y",
+
+    allowInput: true,
+  });
+</script>
+
+{% endblock %}
