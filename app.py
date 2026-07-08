@@ -5,12 +5,14 @@ from banco import (
     obter_juizes_atuais,
     cadastrar_posse,
     buscar_por_gabinete,
-    excluir_posse
+    excluir_posse,
+    criar_banco
 )
 from revisores import calcular_revisores
 
 app = Flask(__name__)
 
+criar_banco()
 
 @app.route("/")
 def index():
